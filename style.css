@@ -1,0 +1,314 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+    overflow: hidden;
+    background: #0a0f0a;
+}
+
+/* MENÚ PRINCIPAL SIMPLIFICADO */
+#menuOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #0a2f0a, #020502);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.menuBox {
+    background: rgba(10, 25, 8, 0.97);
+    backdrop-filter: blur(12px);
+    border-radius: 60px;
+    padding: 40px 50px;
+    text-align: center;
+    border: 2px solid #7cb342;
+    box-shadow: 0 0 80px rgba(124, 179, 66, 0.4);
+    max-width: 500px;
+    width: 90%;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.menuBox h1 {
+    font-size: 2.8rem;
+    background: linear-gradient(135deg, #c8e6c9, #6a9e3e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+}
+
+.menuBox .sub {
+    color: #b9f6ca;
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+.menuButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.startBtn, .configBtn {
+    background: linear-gradient(135deg, #6a9e3e, #3e6b1e);
+    border: none;
+    padding: 14px 40px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: white;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 80%;
+    box-shadow: 0 5px 0 #2a4a12;
+}
+
+.startBtn:hover, .configBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #2a4a12;
+    background: linear-gradient(135deg, #7cb342, #4e7a2a);
+}
+
+.configBtn {
+    background: linear-gradient(135deg, #3a6a2a, #2a4a1a);
+}
+
+#configPanel {
+    background: #1a2e14;
+    border-radius: 30px;
+    padding: 15px;
+    text-align: left;
+    color: white;
+}
+
+#configPanel label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+#closeConfig {
+    background: #a03;
+    margin-top: 10px;
+    padding: 5px 15px;
+}
+
+/* TUTORIAL */
+#tutorialOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.tutorialBox {
+    background: #0f200a;
+    border: 2px solid #a0d468;
+    border-radius: 40px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    color: #e8f5e9;
+    animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tutorialBox h2 {
+    color: #ffd966;
+    margin-bottom: 20px;
+}
+
+.tutorialContent {
+    text-align: left;
+    margin: 20px 0;
+    max-height: 60vh;
+    overflow-y: auto;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+.tutorialContent p {
+    margin: 8px 0;
+}
+
+/* UI del juego */
+.gameUI {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    z-index: 200;
+    pointer-events: none;
+}
+
+.stat {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 40px;
+    padding: 6px 18px;
+    font-weight: bold;
+    color: #f5f5dc;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: monospace;
+    border-left: 3px solid #ffd966;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: 0.1s;
+}
+.stat:hover { background: rgba(0,0,0,0.95); transform: scale(1.02); }
+
+.vehicleSelector {
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    padding: 10px 20px;
+    display: flex;
+    gap: 12px;
+    z-index: 200;
+    pointer-events: auto;
+    border: 1px solid #7cb342;
+}
+
+.vehicleBtn {
+    background: #2a3e1e;
+    border: none;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+.vehicleBtn:hover { background: #558b2f; transform: scale(1.03); }
+
+.crosshair {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    color: rgba(255, 255, 200, 0.9);
+    text-shadow: 0 0 5px black;
+    z-index: 150;
+    pointer-events: none;
+}
+
+.weatherIcon {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 48px;
+    filter: drop-shadow(0 0 5px black);
+    z-index: 90;
+    pointer-events: none;
+}
+
+.fpsBox {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: #0f0;
+    font-family: monospace;
+    font-size: 12px;
+    z-index: 90;
+}
+
+.vignetteFX {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    box-shadow: inset 0 0 150px rgba(0, 0, 0, 0.5);
+    z-index: 80;
+}
+
+/* Paneles flotantes */
+.panel-flotante {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+    padding: 20px;
+    z-index: 300;
+    border: 2px solid #a0d468;
+    color: white;
+    width: 350px;
+    max-height: 80vh;
+    overflow-y: auto;
+    font-family: monospace;
+}
+.panel-flotante h3 { color: #ffd966; margin-bottom: 15px; }
+.panel-flotante button { background: #6a9e3e; border: none; padding: 5px 12px; border-radius: 20px; color: white; cursor: pointer; margin: 3px; }
+.closeBtn { float: right; background: #a03; }
+.mejora-item, .mision-item, .semilla-item { margin: 10px 0; padding: 8px; background: #1e2a1a; border-radius: 20px; }
+.panelLogros {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 12px;
+    z-index: 130;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #eee;
+    border-left: 3px solid #ffd966;
+    width: 220px;
+    pointer-events: none;
+}
+.panelLogros h4 { color: gold; margin-bottom: 8px; }
+.logro-item { color: gold; margin: 4px 0; }
+
+@media (max-width: 700px) {
+    .menuBox h1 { font-size: 2rem; }
+    .stat { font-size: 0.7rem; padding: 4px 12px; }
+    .panelLogros { display: none; }
+    .tutorialContent { font-size: 0.75rem; }
+}

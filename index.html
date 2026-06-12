@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🌾 FARM SIMULATOR | Solo Agricultura</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+</head>
+<body>
+    <!-- Menú principal simplificado -->
+    <div id="menuOverlay">
+        <div class="menuBox">
+            <h1>🌾 FARM SIMULATOR</h1>
+            <div class="sub">🚜 TRACTOR | 🌾 COSECHADORA</div>
+            <div class="menuButtons">
+                <button class="startBtn" id="startButton">🌿 COMENZAR JUEGO</button>
+                <button class="configBtn" id="configButton">⚙️ CONFIGURACIÓN</button>
+            </div>
+            <div id="configPanel" style="display:none; margin-top:20px;">
+                <label><input type="checkbox" id="toggleFPS"> Mostrar FPS</label><br>
+                <label><input type="checkbox" id="toggleMusic" checked> Efectos de sonido</label><br>
+                <label><input type="checkbox" id="toggleFullscreenAuto" checked> Pantalla completa al iniciar</label><br>
+                <button id="fullscreenNowBtn">🖥️ Pantalla completa ahora</button><br>
+                <button id="closeConfig" style="margin-top:10px;">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial emergente (se muestra al iniciar el juego) -->
+    <div id="tutorialOverlay" style="display: none;">
+        <div class="tutorialBox">
+            <h2>📖 TUTORIAL RÁPIDO</h2>
+            <div class="tutorialContent">
+                <p>🎮 <strong>Movimiento:</strong> W/A/S/D (caminando o conduciendo)</p>
+                <p>🚜 <strong>Subir/Bajar del vehículo:</strong> E</p>
+                <p>🔄 <strong>Cambiar vehículo:</strong> Q (entre tractor y cosechadora)</p>
+                <p>🌱 <strong>Sembrar:</strong> Click izquierdo (con el tractor)</p>
+                <p>💧 <strong>Regar cultivos:</strong> R</p>
+                <p>✂️ <strong>Cosechar:</strong> C (la cosechadora recolecta el doble)</p>
+                <p>🌾 <strong>Semillas:</strong> 1-9 (Tomate, Maíz, Trigo, Girasol, Algodón, Fresa, Zanahoria, Papa, Cebolla)</p>
+                <p>🛒 <strong>Comprar semillas:</strong> Botón "🌱 Mercado Semillas" en la interfaz</p>
+                <p>💰 <strong>Vender cosechas:</strong> Dirígete al edificio azul (Mercado)</p>
+                <p>⛽ <strong>Repostar:</strong> Vehículo a la gasolinera roja</p>
+                <p>⭐ <strong>Mejoras y misiones:</strong> Botones en la interfaz inferior</p>
+            </div>
+            <button id="closeTutorial" class="startBtn">¡ENTENDIDO!</button>
+        </div>
+    </div>
+
+    <!-- UI del juego -->
+    <div id="gameUI" style="display: none;">
+        <div class="gameUI">
+            <div class="stat">💰 <span id="money">1500</span> $</div>
+            <div class="stat">📦 <span id="inv">0</span>/<span id="maxInv">50</span></div>
+            <div class="stat">⛽ <span id="fuel">100</span>%</div>
+            <div class="stat">⭐ Nv.<span id="level">1</span> (<span id="xp">0</span>XP)</div>
+            <div class="stat">🌱 <span id="seedName">Tomate</span> 🧺 <span id="seedQty">0</span></div>
+            <div class="stat" id="seasonText">🌸 Primavera</div>
+            <div class="stat" id="weatherText">☀️ Soleado</div>
+            <div class="stat" id="vehicleDisplay">🚜 Tractor</div>
+            <div class="stat" id="openShop">🛒 Mejoras</div>
+            <div class="stat" id="openMissions">📜 Misiones</div>
+            <div class="stat" id="openSeedMarket">🌱 Mercado Semillas</div>
+        </div>
+    </div>
+
+    <!-- Selector de vehículos -->
+    <div id="vehiclePanel" class="vehicleSelector" style="display: none;">
+        <button class="vehicleBtn" id="btnTractor">🚜 TRACTOR</button>
+        <button class="vehicleBtn" id="btnHarvester">🌾 COSECHADORA</button>
+    </div>
+
+    <!-- Paneles flotantes -->
+    <div id="panelTienda" class="panel-flotante" style="display: none;">
+        <div><button class="closeBtn" id="closeShop">X</button><h3>🛒 MEJORAS</h3><div id="shopContent"></div></div>
+    </div>
+    <div id="panelMisiones" class="panel-flotante" style="display: none;">
+        <div><button class="closeBtn" id="closeMissions">X</button><h3>📜 MISIONES DIARIAS</h3><div id="missionsContent"></div></div>
+    </div>
+    <div id="panelSeedMarket" class="panel-flotante" style="display: none;">
+        <div><button class="closeBtn" id="closeSeedMarket">X</button><h3>🌱 MERCADO DE SEMILLAS</h3><div id="seedMarketContent"></div></div>
+    </div>
+    <div id="panelLogros" class="panelLogros">
+        <h4>🏆 LOGROS</h4><div id="logrosList"></div>
+    </div>
+
+    <!-- Minimapa -->
+    <canvas id="minimapa" width="150" height="150" style="position:absolute; bottom:20px; left:20px; border-radius:15px; border:2px solid #7cb342; z-index:120; pointer-events:none; background:#2a5a2a;"></canvas>
+
+    <div id="crosshair" class="crosshair" style="display: none;">⦿</div>
+    <div id="weatherIcon" class="weatherIcon" style="display: none;">☀️</div>
+    <div id="fpsCounter" class="fpsBox" style="display: none;">FPS: --</div>
+    <div class="vignetteFX"></div>
+
+    <script src="sketch.js"></script>
+</body>
+</html>
